@@ -14,6 +14,10 @@ import { join } from "node:path";
 const line =
   "2 AM, fourth opening: I light up every time you come here, and you still leave with the cheese stick.";
 
+if (line.length < 1 || line.length > 180) {
+  throw new Error(`gate: line must be 1-180 characters, got ${line.length}`);
+}
+
 const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outputDir, { recursive: true });
 writeFileSync(join(outputDir, "entry.txt"), line + "\n", "utf8");
